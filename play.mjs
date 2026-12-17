@@ -27,16 +27,10 @@ $('guide-action').onclick=()=>{
  const button=document.querySelector(currentGuide.selector);if(button&&!button.disabled)button.click();
 };
 
+if(!tourContext.practice)load(Math.max(0,progress.findIndex(stars=>!stars)),false);
 mountTutorial(tourContext,{title:'달빛 시계공방',begin:()=>load(0,false),steps:[
-{target:'.hud',title:'공방을 지키면 성공!',body:'마지막 벌레까지 막을 때 체력이 1 이상 남으면 이겨요. 고민하는 동안 벌레는 움직이지 않아요.'},
-{target:'#forge-panel .input-row',allow:['#cut','#forge'],title:'부품을 먼저 만들어요',body:'12와 18을 남김없이 나누는 가장 큰 수는 6이에요. 길이에 6을 입력하고 ‘제작’을 눌러요.',ready:()=>state.power===3},
-{target:'[data-buy="0"]',allow:'[data-buy="0"]',title:'첫 통로에 설치해요',body:'‘1번 설치’를 눌러요. 톱니 2개를 쓰면 이 통로를 자동으로 공격하는 발사기가 생겨요.',ready:()=>Boolean(state.towers[0])},
-{target:'#advance',allow:'#advance',title:'한 차례씩 움직여요',body:'한 번 눌러 보세요. 벌레가 들어오고, 발사기가 공격하고, 벌레가 한 칸 움직여요.',ready:()=>state.turn>=1&&!animating},
-{target:'#lanes .lane:first-child',title:'공격한 결과를 봐요',body:'벌레의 체력이 줄었어요. 왼쪽 끝까지 도착하면 공방이 다쳐요. 다음 차례에도 발사기가 알아서 공격해요.'},
-{target:'#advance',allow:'#advance',title:'한 번 더 진행해요',body:'첫 벌레를 잡아 톱니를 받아 보세요. 톱니는 새 발사기를 놓거나 강화할 때 써요.',ready:()=>state.kills>=1&&!animating},
-{target:'[data-buy="1"]',allow:'[data-buy="1"]',title:'다음 통로도 준비해요',body:'이번에는 ‘2번 설치’를 눌러요. 침입 예고를 보고 아직 비어 있는 통로를 준비하면 돼요.',ready:()=>Boolean(state.towers[1])},
-{target:'#advance',allow:'#advance',title:'설치할 톱니를 모아요',body:'한 차례씩 진행해서 두 번째 벌레를 잡아요. 톱니가 2개 모이면 마지막 통로에도 설치할 수 있어요.',ready:()=>state.kills>=2&&!animating},
-{target:'[data-buy="2"]',allow:'[data-buy="2"]',title:'세 통로를 모두 지켜요',body:'‘3번 설치’를 눌러요. 이제 어느 통로로 들어와도 발사기가 기다리고 있어요.',ready:()=>Boolean(state.towers[2])},
-{target:'#advance',allow:'#advance',title:'마지막 침입까지!',body:'한 차례씩 눌러 첫 밤을 끝내 보세요. 모든 벌레를 막으면 안내가 다음으로 넘어갈 수 있어요.',ready:()=>state.status==='won'&&!animating},
-{target:'.hud',title:'첫 밤을 지켰어요',body:'부품 제작 → 설치 → 한 차례 진행. 이 세 가지만 기억하세요. 시계의 전체 공격은 세 번째 밤부터 소개돼요.'}
+{target:'#forge-panel .input-row',allow:['#cut','#forge'],title:'12와 18을 모두 나누는 가장 긴 길이',body:'길이를 입력하고 ‘제작’을 눌러 부품을 만들어요. 막대가 남지 않는 가장 긴 길이를 찾아보세요.',ready:()=>state.power===3},
+{target:'[data-buy="0"]',allow:'[data-buy="0"]',title:'벌레가 오는 1번 통로에 설치',body:'‘1번 설치’를 누르면 이 통로를 공격하는 발사기가 생겨요.',ready:()=>Boolean(state.towers[0])},
+{target:'#advance',allow:'#advance',title:'한 차례씩 진행해 첫 벌레 잡기',body:'‘한 차례 진행’을 누르면 벌레가 움직이고 발사기가 공격해요. 첫 벌레를 잡을 때까지 눌러보세요.',ready:()=>state.kills>=1&&!animating},
+{target:'.hud',title:'첫 벌레를 잡았어요!',body:'부품 만들기 → 통로에 설치 → 한 차례 진행. 이제 실전에서 공방을 지켜봐요.'}
 ]});
